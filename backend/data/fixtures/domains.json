@@ -1,0 +1,110 @@
+{
+  "_note": "SYNTHETIC domain registrations, sources and cost inputs. Owners are fictional. target_state is the state the bootstrap drives each domain to through the public API.",
+  "shared_platform_costs": [
+    {"item": "Identity and token issuance", "owner": "platform_owner", "monthly_usd": 180.00},
+    {"item": "Policy decision service and decision cache", "owner": "platform_owner", "monthly_usd": 240.00},
+    {"item": "Audit store and retention", "owner": "security_lead", "monthly_usd": 150.00},
+    {"item": "Ingestion compute (shared runners)", "owner": "platform_owner", "monthly_usd": 260.00},
+    {"item": "Evaluation runners and probes", "owner": "evaluation_lead", "monthly_usd": 200.00},
+    {"item": "Observability and dashboards", "owner": "platform_owner", "monthly_usd": 120.00},
+    {"item": "Platform team time (shared services)", "owner": "platform_owner", "monthly_usd": 900.00}
+  ],
+  "domains": [
+    {
+      "domain_id": "store_ops",
+      "name": "Store Operations Assistant",
+      "business_case": "Store teams find procedures for returns, opening and closing, and safety in seconds, instead of printed binders.",
+      "business_owner": "Dana Harris",
+      "technical_owner": "Platform Engineering",
+      "data_steward": "Rafael Ortiz",
+      "risk_tier": "high",
+      "cohort_size": 12000,
+      "cost_centre": "CC-STORE-100",
+      "monthly_budget_usd": 1200.00,
+      "estimated_monthly_usd": 780.00,
+      "embedding_model": "local-hash-1536",
+      "eval_thresholds": {"hit_rate_min": 0.75, "refusal_accuracy_min": 1.0},
+      "on_call_owner": "Nia Gordon",
+      "dashboards_url": "http://localhost:8209/#slo",
+      "rollback_plan": "Re-activate the previous release, revoke the new index version, and re-run ingestion from the approved corpus.",
+      "target_state": "production",
+      "sources": [
+        {"source_id": "sop-store-returns", "title": "Store Returns Procedure", "authoritative_owner": "Dana Harris", "classification": "internal", "refresh_slo_days": 90, "last_updated": "2026-11-20", "retention_policy": "Keep current version; archive superseded versions for 3 years", "deletion_contract": "Remove from index within 24 hours of retirement or withdrawal; certify deletion", "access_scope": ["reader:store_ops"]},
+        {"source_id": "sop-store-open-close", "title": "Opening and Closing Checklist", "authoritative_owner": "Dana Harris", "classification": "internal", "refresh_slo_days": 60, "last_updated": "2026-12-01", "retention_policy": "Keep current version; archive superseded versions for 3 years", "deletion_contract": "Remove from index within 24 hours of retirement or withdrawal; certify deletion", "access_scope": ["reader:store_ops"]},
+        {"source_id": "safety-store-incident", "title": "Store Safety and Incident Reporting", "authoritative_owner": "Marcus Owusu", "classification": "public", "refresh_slo_days": 180, "last_updated": "2026-10-05", "retention_policy": "Keep current version; archive superseded versions for 7 years", "deletion_contract": "Remove from index within 24 hours of retirement or withdrawal; certify deletion", "access_scope": ["reader:store_ops"]},
+        {"source_id": "lp-investigation", "title": "Loss Prevention Investigation Guide", "authoritative_owner": "Irene Vogel", "classification": "restricted", "refresh_slo_days": 90, "last_updated": "2026-11-10", "retention_policy": "Keep current version; restricted archive for 5 years", "deletion_contract": "Remove from index within 24 hours of retirement; purge restricted archive on schedule", "access_scope": ["reader:store_ops", "clearance:restricted"]}
+      ]
+    },
+    {
+      "domain_id": "supply_chain",
+      "name": "Supply-Chain Assistant",
+      "business_case": "Planners and warehouse leads get inventory, supplier and shipment procedures with citations, cutting escalations to the central desk.",
+      "business_owner": "Ana Lindqvist",
+      "technical_owner": "Platform Engineering",
+      "data_steward": "Tomas Novak",
+      "risk_tier": "low",
+      "cohort_size": 340,
+      "cost_centre": "CC-SC-220",
+      "monthly_budget_usd": 600.00,
+      "estimated_monthly_usd": 310.00,
+      "embedding_model": "local-hash-1536",
+      "eval_thresholds": {"hit_rate_min": 0.75, "refusal_accuracy_min": 1.0},
+      "on_call_owner": "Nia Gordon",
+      "dashboards_url": "http://localhost:8209/#slo",
+      "rollback_plan": "Re-activate the previous release and re-run ingestion from the approved corpus; notify planners via the service desk.",
+      "target_state": "production",
+      "sources": [
+        {"source_id": "sc-cycle-count", "title": "Cycle Count and Inventory Accuracy", "authoritative_owner": "Tomas Novak", "classification": "internal", "refresh_slo_days": 60, "last_updated": "2026-12-03", "retention_policy": "Keep current version; archive for 3 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:supply_chain"]},
+        {"source_id": "sc-supplier-quality", "title": "Supplier Onboarding and Quality Guidance", "authoritative_owner": "Ana Lindqvist", "classification": "internal", "refresh_slo_days": 120, "last_updated": "2026-09-15", "retention_policy": "Keep current version; archive for 5 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:supply_chain"]},
+        {"source_id": "sc-receiving", "title": "Warehouse Receiving Procedure", "authoritative_owner": "Ravi Menon", "classification": "internal", "refresh_slo_days": 60, "last_updated": "2026-08-01", "retention_policy": "Keep current version; archive for 3 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:supply_chain"]},
+        {"source_id": "sc-shipment-exceptions", "title": "Shipment Exception Handling", "authoritative_owner": "Ravi Menon", "classification": "internal", "refresh_slo_days": 90, "last_updated": "2026-11-28", "retention_policy": "Keep current version; archive for 3 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:supply_chain"]}
+      ]
+    },
+    {
+      "domain_id": "hr",
+      "name": "HR Knowledge Assistant",
+      "business_case": "Colleagues check leave, benefits and policy answers without raising tickets; HR advisers keep restricted pay guidance.",
+      "business_owner": "Helen Martin",
+      "technical_owner": "Platform Engineering",
+      "data_steward": "Peter Quinn",
+      "risk_tier": "low",
+      "cohort_size": 9000,
+      "cost_centre": "CC-HR-310",
+      "monthly_budget_usd": 900.00,
+      "estimated_monthly_usd": 520.00,
+      "embedding_model": "local-hash-1536",
+      "eval_thresholds": {"hit_rate_min": 0.75, "refusal_accuracy_min": 1.0},
+      "on_call_owner": "Nia Gordon",
+      "dashboards_url": "http://localhost:8209/#slo",
+      "rollback_plan": "Re-activate the previous release, revoke the new index version, and re-run ingestion; restricted sources stay behind clearance.",
+      "target_state": "production",
+      "sources": [
+        {"source_id": "hr-leave-policy", "title": "Annual Leave and Absence Policy", "authoritative_owner": "Priya Shah", "classification": "internal", "refresh_slo_days": 180, "last_updated": "2026-10-15", "retention_policy": "Keep current version; archive for 6 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:hr"]},
+        {"source_id": "hr-benefits-guide", "title": "Benefits Enrolment Guide", "authoritative_owner": "Peter Quinn", "classification": "internal", "refresh_slo_days": 180, "last_updated": "2026-11-01", "retention_policy": "Keep current version; archive for 6 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:hr"]},
+        {"source_id": "hr-pay-bands", "title": "Pay Band and Salary Review Guidance", "authoritative_owner": "Grace Adeyemi", "classification": "restricted", "refresh_slo_days": 365, "last_updated": "2026-06-30", "retention_policy": "Restricted archive for 7 years", "deletion_contract": "Remove from index within 24 hours of retirement; purge restricted archive on schedule", "access_scope": ["reader:hr", "clearance:restricted"]}
+      ]
+    },
+    {
+      "domain_id": "loyalty_pilot",
+      "name": "Loyalty Points Pilot",
+      "business_case": "Pilot for store staff answering loyalty-points questions at the till. Stays in pilot until the wider rollout is approved.",
+      "business_owner": "Dana Harris",
+      "technical_owner": "Platform Engineering",
+      "data_steward": "Rafael Ortiz",
+      "risk_tier": "low",
+      "cohort_size": 300,
+      "cost_centre": "CC-LOY-410",
+      "monthly_budget_usd": 150.00,
+      "estimated_monthly_usd": 40.00,
+      "embedding_model": "local-hash-1536",
+      "eval_thresholds": {},
+      "on_call_owner": "Nia Gordon",
+      "dashboards_url": "http://localhost:8209/#slo",
+      "rollback_plan": "Retire the pilot if it is not needed; export and delete per the retirement workflow.",
+      "target_state": "pilot",
+      "sources": [
+        {"source_id": "loy-points-rules", "title": "Loyalty Points Earn and Burn Rules", "authoritative_owner": "Dana Harris", "classification": "internal", "refresh_slo_days": 60, "last_updated": "2026-12-05", "retention_policy": "Keep current version; archive for 2 years", "deletion_contract": "Remove from index within 24 hours of retirement; certify deletion", "access_scope": ["reader:loyalty_pilot"]}
+      ]
+    }
+  ]
+}

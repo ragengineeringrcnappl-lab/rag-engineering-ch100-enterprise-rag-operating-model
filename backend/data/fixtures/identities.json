@@ -1,0 +1,22 @@
+{
+  "_note": "SYNTHETIC identities for the demo. No real people, no passwords. Roles are token claims; grants are recorded in the control plane.",
+  "identities": [
+    {"user_id": "plat-kim", "name": "Jordan Kim", "description": "Enterprise AI platform owner. Creates domains and runs bootstrap and retirement.", "roles": ["platform_owner"]},
+    {"user_id": "store-lee", "name": "Sam Lee", "description": "Store manager. Reads store operations and the loyalty pilot. No HR or supply-chain access.", "roles": ["reader:store_ops", "reader:loyalty_pilot"]},
+    {"user_id": "store-harris", "name": "Dana Harris", "description": "Store operations product owner (accountable for store_ops and the loyalty pilot).", "roles": ["domain_owner:store_ops", "domain_owner:loyalty_pilot", "reader:store_ops", "reader:loyalty_pilot"]},
+    {"user_id": "store-steward", "name": "Rafael Ortiz", "description": "Store data steward. Registers sources and ingests the store corpus. Submits releases.", "roles": ["data_steward:store_ops", "data_steward:loyalty_pilot"]},
+    {"user_id": "sc-steward", "name": "Tomas Novak", "description": "Supply-chain data steward. Also a planner with supply-chain reader access.", "roles": ["data_steward:supply_chain", "reader:supply_chain"]},
+    {"user_id": "sc-owner", "name": "Ana Lindqvist", "description": "Supply-chain product owner (accountable for supply_chain).", "roles": ["domain_owner:supply_chain", "reader:supply_chain"]},
+    {"user_id": "hr-steward", "name": "Peter Quinn", "description": "HR knowledge steward. Registers HR sources and ingests the HR corpus.", "roles": ["data_steward:hr", "reader:hr"]},
+    {"user_id": "hr-owner", "name": "Helen Martin", "description": "HR product owner. Reads HR knowledge but holds no restricted clearance.", "roles": ["domain_owner:hr", "reader:hr"]},
+    {"user_id": "hr-advisor", "name": "Grace Adeyemi", "description": "HR business partner with restricted clearance for pay-band guidance.", "roles": ["reader:hr", "clearance:restricted"]},
+    {"user_id": "sec-lead", "name": "Omar Osei", "description": "Security lead. Co-signs releases with restricted content and critical tiers; accountable for access policy.", "roles": ["security_lead"]},
+    {"user_id": "eval-lead", "name": "Mei Park", "description": "Evaluation lead. Runs evaluation sets and signs releases.", "roles": ["evaluation_lead"]},
+    {"user_id": "finops", "name": "Diego Alvarez", "description": "FinOps partner. Reviews cost and signs the cost gate approval.", "roles": ["finops"]},
+    {"user_id": "service-desk", "name": "Nia Gordon", "description": "Service desk. Reads audit trail and SLO reports; reports incidents.", "roles": ["service_desk"]},
+    {"user_id": "guest-visitor", "name": "Alex Morgan", "description": "Visitor with no entitlements. Used for negative tests.", "roles": []},
+    {"user_id": "eval-store-ops-bot", "name": "Evaluation bot: store_ops", "description": "Synthetic evaluation identity for store_ops only.", "roles": ["reader:store_ops", "clearance:restricted", "service_evaluator"]},
+    {"user_id": "eval-supply-chain-bot", "name": "Evaluation bot: supply_chain", "description": "Synthetic evaluation identity for supply_chain only.", "roles": ["reader:supply_chain", "clearance:restricted", "service_evaluator"]},
+    {"user_id": "eval-hr-bot", "name": "Evaluation bot: hr", "description": "Synthetic evaluation identity for hr only.", "roles": ["reader:hr", "clearance:restricted", "service_evaluator"]}
+  ]
+}

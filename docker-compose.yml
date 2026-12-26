@@ -1,0 +1,147 @@
+# Chapter 100 — Enterprise RAG Operating Model (multi-brand retail). One command: `docker compose up --build`
+# Services: postgres (pgvector) -> migrate (one-shot) -> control-plane + data-plane -> bootstrap (one-shot onboarding) -> frontend
+# Swagger:  control plane http://localhost:8118/docs   data plane http://localhost:8119/docs
+# UI:       http://localhost:8209   (host ports chosen to avoid clashes with other local stacks)
+# Tests:    docker compose --profile test run --rm tests
+name: chapter100-enterprise-rag
+
+x-shared-env: &shared-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-rk}:${POSTGRES_PASSWORD:-rk}@postgres:5432/${POSTGRES_DB:-retail_rag}
+  IDENTITY_SECRET: ${IDENTITY_SECRET:-change-me}
+  DECISION_SIGNING_KEY: ${DECISION_SIGNING_KEY:-change-me}
+  SERVICE_SECRET: ${SERVICE_SECRET:-change-me}
+  DEMO_IDENTITY_ENABLED: ${DEMO_IDENTITY_ENABLED:-true}
+  EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-local-hash-1536}
+  EMBEDDING_DIMENSIONS: "1536"
+  FF_AZURE_EMBEDDINGS_ENABLED: ${FF_AZURE_EMBEDDINGS_ENABLED:-false}
+  FF_AZURE_CHAT_ENABLED: ${FF_AZURE_CHAT_ENABLED:-false}
+  FF_ANSWER_CACHE_ENABLED: ${FF_ANSWER_CACHE_ENABLED:-true}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+  AZURE_EMBEDDING_DEPLOYMENT: ${AZURE_EMBEDDING_DEPLOYMENT:-text-embedding-3-large}
+  AZURE_CHAT_DEPLOYMENT: ${AZURE_CHAT_DEPLOYMENT:-gpt-4o-mini}
+  MIN_RETRIEVAL_SCORE: ${MIN_RETRIEVAL_SCORE:-0.08}
+  STORAGE_USD_PER_1K_CHUNKS_MONTH: ${STORAGE_USD_PER_1K_CHUNKS_MONTH:-0.05}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rk}
+      POSTGRES_DB: ${POSTGRES_DB:-retail_rag}
+    ports:
+      - "5449:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rk} -d ${POSTGRES_DB:-retail_rag}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Builds the backend image once. Every other backend service reuses chapter100-backend:latest.
+  migrate:
+    build:
+      context: ./backend
+    image: chapter100-backend:latest
+    command: ["python", "-m", "app.db.migrate"]
+    environment:
+      <<: *shared-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  control-plane:
+    image: chapter100-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.control_plane.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: control-plane
+      DATA_PLANE_URL: http://data-plane:8000
+      DECISION_TTL_SECONDS: ${DECISION_TTL_SECONDS:-300}
+      HIGH_RISK_TTL_SECONDS: ${HIGH_RISK_TTL_SECONDS:-60}
+      EXPORT_DIR: /app/exports
+    volumes:
+      - exports:/app/exports
+    ports:
+      - "8118:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  data-plane:
+    image: chapter100-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.data_plane.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: data-plane
+      CONTROL_PLANE_URL: http://control-plane:8001
+      CONTROL_PLANE_TIMEOUT_SECONDS: ${CONTROL_PLANE_TIMEOUT_SECONDS:-5}
+    ports:
+      - "8119:8000"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  # One-shot onboarding through the public APIs: domains, lifecycle, sources, grants, ingestion, evaluation, gates, approvals.
+  bootstrap:
+    image: chapter100-backend:latest
+    pull_policy: never
+    command: ["python", "-m", "app.bootstrap"]
+    environment:
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      FIXTURES_DIR: /app/data/fixtures
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+    restart: "no"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8209:80"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+  # Test runner: unit tests always; live end-to-end tests run against the stack (LIVE_STACK=1).
+  tests:
+    image: chapter100-backend:latest
+    pull_policy: never
+    profiles: ["test"]
+    command: ["pytest", "-q"]
+    environment:
+      <<: *shared-env
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      FIXTURES_DIR: /app/data/fixtures
+      LIVE_STACK: "1"
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  exports:

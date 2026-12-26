@@ -1,0 +1,173 @@
+{
+  "_note": "SYNTHETIC corpus for the demo. No real customer, employee or supplier data.",
+  "documents": [
+    {
+      "doc_id": "sop-returns-01",
+      "domain_id": "store_ops",
+      "source_id": "sop-store-returns",
+      "title": "Store Returns Procedure, section 1: receipts",
+      "text": "Returns with a receipt are refunded to the original payment method within the return window. A return without a receipt is processed as a store credit at the lowest price paid in the last 90 days. The associate must scan the customer loyalty card or record the ID type and the last four digits of the card used. Managers approve any return without a receipt above 150 dollars before the credit is issued."
+    },
+    {
+      "doc_id": "sop-returns-02",
+      "domain_id": "store_ops",
+      "source_id": "sop-store-returns",
+      "title": "Store Returns Procedure, section 2: windows and opened items",
+      "text": "The standard return window is 30 days from purchase. Opened consumables such as food, cosmetics and cleaning products are returned only if faulty, and the associate must note the batch code on the return form. Electronics have a 14-day window. Items bought in a clearance event follow the clearance terms printed on the price label, and those terms override the standard window."
+    },
+    {
+      "doc_id": "sop-open-01",
+      "domain_id": "store_ops",
+      "source_id": "sop-store-open-close",
+      "title": "Opening and Closing Checklist, section 1: opening",
+      "text": "The shift lead unlocks the safe at opening time after the duty manager has confirmed the dual-control code. Two keyholders count the till float and record it on the opening sheet. Fire exits are checked and the alarm is disarmed only after the perimeter walk is complete. The opening sheet is signed and filed before the doors open to customers."
+    },
+    {
+      "doc_id": "sop-open-02",
+      "domain_id": "store_ops",
+      "source_id": "sop-store-open-close",
+      "title": "Opening and Closing Checklist, section 2: closing",
+      "text": "At closing, the duty manager checks that every till is cashed up, the safe is locked and the dual-control code is reset. Chilled stock is moved to the cold room, all doors are checked and the alarm is armed last. Any cash difference above five dollars is reported to the regional office before the closing sheet is signed."
+    },
+    {
+      "doc_id": "safety-01",
+      "domain_id": "store_ops",
+      "source_id": "safety-store-incident",
+      "title": "Store Safety and Incident Reporting, section 1: slips and falls",
+      "text": "After a customer slips on a wet floor, the nearest colleague places a wet floor sign, calls the duty manager and offers first aid from the kit in the staff room. The manager records the time, location and witnesses on the incident form within one hour. Staff never move an injured customer. Photographs of the floor surface are taken before cleaning."
+    },
+    {
+      "doc_id": "safety-02",
+      "domain_id": "store_ops",
+      "source_id": "safety-store-incident",
+      "title": "Store Safety and Incident Reporting, section 2: exits and hazards",
+      "text": "A blocked fire exit is reported immediately to the duty manager and cleared before the next customer enters that aisle. The duty manager logs the hazard in the safety register and completes a corrective action within 24 hours. Damaged shelving, exposed wiring and spilled chemicals are treated the same way: isolate the area, warn colleagues and report."
+    },
+    {
+      "doc_id": "lp-01",
+      "domain_id": "store_ops",
+      "source_id": "lp-investigation",
+      "title": "Loss Prevention Investigation Guide, section 1: escalation (RESTRICTED)",
+      "text": "A suspected internal theft case is escalated to the loss prevention investigator within two hours. The store manager must not question the employee alone. Evidence is preserved in the secure case log and access is limited to the investigation team and the HR adviser named on the case."
+    },
+    {
+      "doc_id": "lp-02",
+      "domain_id": "store_ops",
+      "source_id": "lp-investigation",
+      "title": "Loss Prevention Investigation Guide, section 2: police (RESTRICTED)",
+      "text": "Police are called for shoplifting only when the goods exceed the regional threshold or the person is violent. The investigator decides on the threshold for each case. Store staff never detain a customer beyond the store's approved citizen's arrest procedure, and every detention is logged in the restricted case register."
+    },
+    {
+      "doc_id": "sc-count-01",
+      "domain_id": "supply_chain",
+      "source_id": "sc-cycle-count",
+      "title": "Cycle Count and Inventory Accuracy, section 1: frequency",
+      "text": "High-value SKUs are counted every 30 days, and all other SKUs every 90 days. A cycle count is scheduled by the warehouse lead and recorded in the inventory system before the count starts. Counters work in pairs and record the count on the handheld device, not on paper."
+    },
+    {
+      "doc_id": "sc-count-02",
+      "domain_id": "supply_chain",
+      "source_id": "sc-cycle-count",
+      "title": "Cycle Count and Inventory Accuracy, section 2: variance",
+      "text": "The accepted variance for a count is 1 percent of on-hand quantity or 2 units, whichever is larger. A variance above that threshold triggers an immediate recount by a second pair of counters. Persistent variance on one SKU for two cycles is escalated to the supply-chain data steward."
+    },
+    {
+      "doc_id": "sc-supplier-01",
+      "domain_id": "supply_chain",
+      "source_id": "sc-supplier-quality",
+      "title": "Supplier Onboarding and Quality Guidance, section 1: documents",
+      "text": "Before a new supplier receives its first purchase order, it must provide a signed quality agreement, a current insurance certificate, product safety data sheets and a bank verification letter. Procurement checks the documents against the supplier master and creates the supplier record only when all four are on file."
+    },
+    {
+      "doc_id": "sc-supplier-02",
+      "domain_id": "supply_chain",
+      "source_id": "sc-supplier-quality",
+      "title": "Supplier Onboarding and Quality Guidance, section 2: audits",
+      "text": "Suppliers of food and childrens products are audited on site within 90 days of onboarding and then yearly. A failed audit places new purchase orders on hold until the corrective action plan is accepted by the quality team."
+    },
+    {
+      "doc_id": "sc-receiving-01",
+      "domain_id": "supply_chain",
+      "source_id": "sc-receiving",
+      "title": "Warehouse Receiving Procedure, section 1: dock discrepancies",
+      "text": "At the dock, the receiver compares the delivery note with the purchase order line by line. Any short or over delivery is recorded as a receiving discrepancy in the warehouse system with a photo of the pallet label. The carrier signs the discrepancy copy before the truck leaves the bay."
+    },
+    {
+      "doc_id": "sc-shipment-01",
+      "domain_id": "supply_chain",
+      "source_id": "sc-shipment-exceptions",
+      "title": "Shipment Exception Handling, section 1: missed windows",
+      "text": "When a carrier misses a delivery window by more than four hours, the transport planner raises a shipment exception. The planning team lead approves the reschedule or the reallocation to another carrier. Customers are told the new date within two hours of the exception being raised."
+    },
+    {
+      "doc_id": "sc-shipment-02",
+      "domain_id": "supply_chain",
+      "source_id": "sc-shipment-exceptions",
+      "title": "Shipment Exception Handling, section 2: damaged pallets",
+      "text": "A damaged pallet on arrival is refused at the dock or accepted with a damage note, never silently received. The receiver photographs the damage, the quality team inspects the goods within one working day, and the supplier is charged through the claims process. Damaged goods are quarantined in the blocked stock location."
+    },
+    {
+      "doc_id": "sc-receiving-02",
+      "domain_id": "supply_chain",
+      "source_id": "sc-receiving",
+      "title": "Warehouse Receiving Procedure, section 2: stale guidance",
+      "text": "Dock guidance for temperature-controlled loads records the probe reading at arrival. Loads above the chilled limit are rejected. This section was last reviewed before the 2026 cold-chain change and is pending re-approval."
+    },
+    {
+      "doc_id": "hr-leave-01",
+      "domain_id": "hr",
+      "source_id": "hr-leave-policy",
+      "title": "Annual Leave and Absence Policy, section 1: entitlement",
+      "text": "Full-time employees receive 25 days of paid annual leave per leave year, plus public holidays. Part-time employees receive leave pro rata to contracted hours. Unused leave of up to five days may be carried into the next leave year with manager approval."
+    },
+    {
+      "doc_id": "hr-leave-02",
+      "domain_id": "hr",
+      "source_id": "hr-leave-policy",
+      "title": "Annual Leave and Absence Policy, section 2: unpaid and emergency absence",
+      "text": "Unpaid absence for a family emergency can be requested through the absence portal and must be approved by the line manager within one working day. Emergency time off for a dependant is paid for up to three days a year. The employee tells the manager as soon as practical; documentation is requested afterwards, not before."
+    },
+    {
+      "doc_id": "hr-benefits-01",
+      "domain_id": "hr",
+      "source_id": "hr-benefits-guide",
+      "title": "Benefits Enrolment Guide, section 1: windows",
+      "text": "The benefits enrolment window opens on 1 November and closes on 30 November each year. New starters have 30 days from their start date to enrol. Changes outside the window are allowed only after a qualifying life event such as marriage or the birth of a child."
+    },
+    {
+      "doc_id": "hr-benefits-02",
+      "domain_id": "hr",
+      "source_id": "hr-benefits-guide",
+      "title": "Benefits Enrolment Guide, section 2: plans",
+      "text": "The standard medical plan includes dental and vision cover for employees and their dependants. Enhanced vision is an optional add-on. Pension contributions are matched up to 5 percent of salary. Life insurance equals two times annual salary and is included for every employee."
+    },
+    {
+      "doc_id": "hr-pay-01",
+      "domain_id": "hr",
+      "source_id": "hr-pay-bands",
+      "title": "Pay Band and Salary Review Guidance, section 1: bands (RESTRICTED)",
+      "text": "Pay bands run from band 1 to band 7. Band 4 covers senior store roles and has a range from 42,000 to 51,000 dollars. Band placement is confirmed by the HR business partner and recorded in the restricted compensation system. Band ranges are not shared outside the HR team."
+    },
+    {
+      "doc_id": "hr-pay-02",
+      "domain_id": "hr",
+      "source_id": "hr-pay-bands",
+      "title": "Pay Band and Salary Review Guidance, section 2: reviews (RESTRICTED)",
+      "text": "Annual salary reviews for band 4 use the approved merit matrix. The increase is the matrix percentage multiplied by the performance rating factor, capped at the band maximum. Exceptions require sign-off from the reward committee and are logged in the restricted case register."
+    },
+    {
+      "doc_id": "loy-01",
+      "domain_id": "loyalty_pilot",
+      "source_id": "loy-points-rules",
+      "title": "Loyalty Points Earn and Burn Rules, section 1: earning",
+      "text": "Members earn one point for every dollar spent on eligible items. Gift cards and delivery fees do not earn points. Points post to the member account within 24 hours of the sale."
+    },
+    {
+      "doc_id": "loy-02",
+      "domain_id": "loyalty_pilot",
+      "source_id": "loy-points-rules",
+      "title": "Loyalty Points Earn and Burn Rules, section 2: burning",
+      "text": "Members can redeem 100 points for a 5 dollar voucher. Points expire after 12 months of inactivity. A redeemed voucher cannot be combined with another promotion unless the promotion says so on the till prompt."
+    }
+  ]
+}
